@@ -14,6 +14,6 @@
 
 ## 第 2 轮 · 安彬彬
 
-1. **我让 agent 做了什么**：让 WorkBuddy 做 iter-02 接手同步与门禁检查——切 `iter-02`、`pnpm install`、`pnpm verify`、读 gate/evidence/acceptance/code-map，并跑 `gate-check / plan-check / ac-coverage --iter 2`。
-2. **它错在哪**：它没先查 `origin/main` 和 `docs/grill/_sessions.md`，就让我去 pi 里重跑 `/topic`——队友 12-30 15:00 已提交 needs 记录和 PRD；我那次 `/topic` 还把队友消息贴进了会话，记录被污染。
-3. **我怎么发现的**：队友提醒“昨天已经做过了”→ 回看 `docs/grill/_sessions.md` 发现 12-28 topic、12-30 needs 都已登记 → 删掉作废的 `group-15-topic-20261230-1526.md`，以后开工先做“三查”（`git log origin/main`、`.grill.json`、`_sessions.md`）。（证据：`docs/grill/_sessions.md`、`docs/iter-02/acceptance-record.md`）
+1. **我让 agent 做了什么**：让 agent 按我在学校选课的真实痛点（系统拥挤、多人抢同一门课、退选补选）起草 `docs/选题说明.md`；在 PR #1 点 Create a merge commit 合并（`1d860ee`）；之后按李天宇（判据岗）给的步骤在 GitHub 网页建 `main-protection` 分支保护；并配好自己的 Pi 环境（装 Pi、配模型 key、Git Bash + Windows Terminal、设 `REPO` 环境变量）。（证据：`docs/选题说明.md`、commit `85b2c4e` 2026-12-30 14:14；merge commit `1d860ee` 2026-12-30 15:54，merged_by `a230bb`）
+2. **它错在哪**：第一次点 Confirm merge 弹 “Unable to perform this operation…”，刷新重试才成功；建分支保护时把 required check 的 `verify` 拼成 `verfify`（agent 给的指引没提醒核对拼写，我照抄了）；配环境时 npm 源不通、Pi 窗口闪退。
+3. **我怎么发现的**：merge 弹错后刷新重试成功，PR 页面显示 Merged、main 为 `1d860ee`；`verfify` 是李天宇用 GitHub API 查 `rules/branches/main` 发现后告诉我的，我在 Rulesets → main-protection → Edit 里删掉、搜索加回 `verify`，他再查 API 确认 gate/plan/verify（ruleset_id 30874376）；npm 源换 npmmirror、窗口闪退改用 Windows Terminal 解决，Pi 现已正常使用。（证据：GitHub API `GET /repos/a230bb/SD-Training-G15/rules/branches/main`；`docs/iter-02/acceptance-record.md` 署名行）
