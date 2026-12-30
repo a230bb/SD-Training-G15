@@ -14,4 +14,6 @@
 
 ## 第 2 轮 · 安彬彬
 
-（由安彬彬本人填写：1. 我让 agent 做了什么 2. 它错在哪 3. 我怎么发现的）
+1. **我让 agent 做了什么**：让 WorkBuddy 做 iter-02 接手同步与门禁检查——切 `iter-02`、`pnpm install`、`pnpm verify`、读 gate/evidence/acceptance/code-map，并跑 `gate-check / plan-check / ac-coverage --iter 2`。
+2. **它错在哪**：它没先查 `origin/main` 和 `docs/grill/_sessions.md`，就让我去 pi 里重跑 `/topic`——队友 12-30 15:00 已提交 needs 记录和 PRD；我那次 `/topic` 还把队友消息贴进了会话，记录被污染。
+3. **我怎么发现的**：队友提醒“昨天已经做过了”→ 回看 `docs/grill/_sessions.md` 发现 12-28 topic、12-30 needs 都已登记 → 删掉作废的 `group-15-topic-20261230-1526.md`，以后开工先做“三查”（`git log origin/main`、`.grill.json`、`_sessions.md`）。（证据：`docs/grill/_sessions.md`、`docs/iter-02/acceptance-record.md`）
