@@ -17,7 +17,12 @@
 
 ## 如何运行
 
-待定（半天 2 搭骨架后补充：`pnpm install` / `pnpm verify`）
+```bash
+pnpm install
+pnpm verify   # 类型检查 + lint + 全部测试
+```
+
+技术栈：TypeScript + Fastify + TypeORM（Code First）+ SQLite（better-sqlite3）+ Vitest。骨架见 `docs/defense/code-map.md`。
 
 ## 文档
 
