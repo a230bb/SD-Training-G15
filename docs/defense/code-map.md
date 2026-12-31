@@ -46,7 +46,7 @@ SD-Training-G15/
 |---|---|---|---|
 | iter-02 | `src/entities/Course.ts`（id / name / capacity / status） | AC-1.1、AC-1.2 | 表 `courses`：`id` 自增主键、`name` varchar(100)、`capacity` integer、`status` varchar(20) |
 | iter-02 | `src/entities/Enrollment.ts`（id / courseId / userId / status） | AC-2.1、AC-2.2、AC-2.3 | 表 `enrollments`：`id` 自增主键、`courseId` integer、`userId` varchar(50)、`status` varchar(20)，唯一索引 `(courseId, userId)` |
-| iter-03 | | | |
+| iter-03 | 无新增实体；`src/entities/Enrollment.ts` 的 `status` 列类型改为 `EnrollmentStatus`（取值扩展到 enrolled / waitlisted / dropped / expired） | AC-3.1、AC-3.2、AC-3.3 | 表 `enrollments` 不变，`status` varchar(20) 新增取值 `dropped`（退课）、`expired`（候补已失效） |
 | iter-05 | | | |
 | iter-06 | | | |
 
@@ -63,3 +63,8 @@ SD-Training-G15/
 | `src/use-cases/courses.ts` / `enroll.ts` | 建课/查课用例、选课用例（事务内统计与写入） | iter-02 |
 | `tests/course.test.ts` / `tests/enroll.test.ts` | 验收测试（@ac AC-1.1…AC-2.3） | iter-02 |
 | `tests/unit/course.test.ts` / `enrollment.test.ts` | 单元测试（先红后绿） | iter-02 |
+| `src/domain/drop.ts` | `decideDrop`（只有已选可退，否则 409「只能退已选课程」）、`decideRefill`（候补者已选 < 8 → promote，否则 expire） | iter-03 |
+| `src/use-cases/drop.ts` | 退课 + 自动补位用例：同一 `ds.transaction` 里把退课者置 `dropped`，再按入队顺序取候补队首，未达上限转 `enrolled`、达上限置 `expired` 并顺延下一位 | iter-03 |
+| `src/app.ts`（iter-03 增量） | 新增 `POST /courses/:id/drop` 路由：成功 200 `{ status: "dropped" }`；非已选 409；未登录 401、非学生 403、课程不存在 404 | iter-03 |
+| `tests/drop.test.ts` | 验收测试（@ac AC-3.1、AC-3.2、AC-3.3，起始行 22 / 46 / 68 对齐闸门 A1） | iter-03 |
+| `tests/unit/drop.test.ts` | 单元测试 `decideDrop` / `decideRefill`（先红后绿） | iter-03 |
