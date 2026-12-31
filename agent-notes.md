@@ -30,4 +30,6 @@
 
 ## 第 3 轮 · 安彬彬
 
-（由安彬彬本人填写：1. 我让 agent 做了什么 2. 它错在哪 3. 我怎么发现的）
+1. **我让 agent 做了什么**：本轮我做判据岗，让 agent 起草 `docs/iter-03/gate.md` 的 A 区（US-3 → AC-3.1 正常、AC-3.2 异常、AC-3.3 边界，含接口约定与 6 条变异）；B 区批注和签字是我本人做的（`node tools/approve.mjs 3 --by 安彬彬`，08:52 生效）；签完后 agent 改 `Enrollment` 状态（新增 `dropped`/`expired`）、写 `tests/drop.test.ts`（行号对齐 22/46/68）和 `tests/unit/drop.test.ts`、跑到先红后绿、按 A3 做 6 条变异、生成 `evidence.md` 与 `acceptance-record.md`、补 trace，提交 `715275c` 并推 `iter-03`。（证据：`docs/iter-03/gate.md`、`tests/drop.test.ts:22/46/68`、`docs/iter-03/evidence.md`、commit `715275c`、trace `2026-12-31T08:38` / `09:01`）
+2. **它错在哪**：一是 AC-3.1 的测试第 35 行断言写反——alice 补位后已是「已选」，再退课应返回 200，agent 一开始写成了 409；二是做第 6 条变异（把 `expired` 改成留队的 `waitlisted`）时，agent 原来的补位循环会反复取到同一个队首卡住、输出为空，无法让 AC-3.3 干净地变红；三是推 `iter-03` 时遇到 GitHub 断连（环境问题，不是代码错）。（证据：`docs/iter-03/evidence.md` 过程备注与变异 6 记录）
+3. **我怎么发现的**：首跑 `pnpm verify` 时 AC-3.1 红，看断言发现写反，把第 35 行改回 200（行号没变、仍对齐 22/46/68），重跑全绿；变异 6 输出为空，查出来是循环卡住，把补位改成先取候补队列快照再顺序处理，重跑 6 条变异全部被对应 AC 抓到并逐字节还原；推送断连后等网络恢复重推成功，`origin/iter-03` = `715275c`。（证据：`tests/drop.test.ts:35`、`docs/iter-03/evidence.md`、`docs/trace/iter-03.jsonl`、commit `715275c`）
