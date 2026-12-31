@@ -1,5 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, Index } from 'typeorm';
 
+export type EnrollmentStatus = 'enrolled' | 'waitlisted' | 'dropped' | 'expired';
+
 @Entity('enrollments')
 @Index(['courseId', 'userId'], { unique: true })
 export class Enrollment {
@@ -13,5 +15,5 @@ export class Enrollment {
   userId!: string;
 
   @Column('varchar', { length: 20 })
-  status!: string;
+  status!: EnrollmentStatus;
 }
