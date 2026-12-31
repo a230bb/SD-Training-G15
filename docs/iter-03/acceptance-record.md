@@ -24,7 +24,7 @@
 
 - [x] 闸门 A 区每条 AC 都出现在本表（3 条：AC-3.1 / 3.2 / 3.3）
 - [x] 每条的证据指向真实文件 / 命令输出（`tests/drop.test.ts`、`docs/iter-03/evidence.md` 红/绿/变异原文）
-- [ ] `node tools/ac-coverage.mjs --iter 3` 全绿 —— 判据岗本地不跑，待集成+门禁岗（李天宇）复跑确认
+- [x] `node tools/ac-coverage.mjs --iter 3` 全绿（3 条 AC 有测试、红绿证据齐、本轮有变异记录）——集成+门禁岗李天宇 2026-12-31 复跑确认
 - [x] 负责人列两人都有 —— 判据岗安彬彬主责 3 条；集成+门禁岗李天宇负责 publish、ac-coverage、spot-check、开 PR、合并与 retro/peer-review
 
-> 集成+门禁岗（验收与合并）：待李天宇在 PR 合并后补署名
+> 集成+门禁岗（验收与合并）：李天宇　2026-12-31（PR #4，CI gate/plan/verify 全绿，Merge commit c0214bc）
